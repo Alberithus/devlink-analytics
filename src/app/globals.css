@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+:root {
+  --background: #000000;
+  --foreground: #ffffff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom micro-animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Splash screen intro animations */
+@keyframes splashText {
+  0% {
+    opacity: 0;
+    letter-spacing: 0.8em;
+    filter: blur(12px);
+  }
+  20% {
+    opacity: 1;
+    filter: blur(0px);
+  }
+  75% {
+    opacity: 1;
+    letter-spacing: 0.15em;
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 0;
+    letter-spacing: 0.05em;
+    filter: blur(6px);
+  }
+}
+
+.animate-splash-text {
+  animation: splashText 2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes splashFade {
+  0% {
+    opacity: 1;
+    visibility: visible;
+  }
+  99% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.animate-splash-screen {
+  animation: splashFade 0.5s cubic-bezier(0.22, 1, 0.36, 1) 1.8s forwards;
+}
